@@ -36,7 +36,7 @@
 #' \donttest{ 
 #' history_url(paste0("https://zenodo.org/api/files/5967f986-b599-4492-9a08",
 #' "-94ce32323dc2/vostok.icecore.co2"), 
-#' registries = "https://hash-archive.carlboettiger.info")
+#' registries = default_registries()[1])
 #' }
 #' 
 #' \dontshow{ ## Real users won't use a temporary dir

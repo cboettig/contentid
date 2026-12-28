@@ -106,7 +106,14 @@ generic_source <- function(id, registries, type){
 ## Map short names into recognized URL endpoints
 expand_registry_urls <- function(registries) {
   registries[grepl("^dataone$", registries)] <- "https://cn.dataone.org"
-  registries[grepl("^hash-archive$", registries)] <- "https://hash-archive.carlboettiger.info"
+  ## The public Hash Archive servers are offline. Other servers with the same API
+  ## can still be given by URL.
+  offline <- grepl("^hash-archive$", registries)
+  if(any(offline)){
+    warning("the 'hash-archive' registry is no longer available and is ignored",
+            call. = FALSE)
+    registries <- registries[!offline]
+  }
   registries[grepl("^softwareheritage$", registries)] <- "https://archive.softwareheritage.org"
   registries[grepl("^zenodo$", registries)] <- "https://zenodo.org"
   registries

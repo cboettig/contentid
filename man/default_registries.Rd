@@ -14,7 +14,7 @@ This function is primarily useful to restrict the
 scope of \link{sources} or \link{register} to, e.g. either just the
 remote registry or just the local registry.  Note that a user
 can alter the registry on the fly by passing local paths and/or the
-URL (\verb{https://hash-archive.org}) directly.
+URL of a remote registry (\verb{https://zenodo.org}) directly.
 }
 \examples{
 ## Both defaults

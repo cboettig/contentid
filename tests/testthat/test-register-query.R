@@ -1,15 +1,16 @@
 context("local register & query")
 
 
-test_that("We can query a remote registry", {
+test_that("We can query a URL", {
   skip_if_offline()
   # Online tests sporadically time-out on CRAN servers
   skip_on_cran()
   
   url <- "https://zenodo.org/api/files/5967f986-b599-4492-9a08-94ce32323dc2/vostok.icecore.co2"
   
-  x <- query(url,
-             registries = "https://hash-archive.carlboettiger.info")
+  local <- tempfile(fileext = ".tsv")
+  register(url, registries = local)
+  x <- query(url, registries = local)
   
   expect_is(x, "data.frame")
   expect_true(any(grepl(paste0("hash://sha256/",

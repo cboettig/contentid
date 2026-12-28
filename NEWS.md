@@ -1,3 +1,13 @@
+# contentid 0.0.20
+
+* `https://hash-archive.carlboettiger.info` is offline and no longer a default
+  registry. The short name `"hash-archive"` is ignored with a warning. Content
+  registered only there can no longer be found. This includes most SHA-256
+  identifiers of files in Zenodo, unless they are registered locally. Other servers with the same API
+  can still be given by URL.
+* `pin()` uses `default_registries()`, since `https://hash-archive.org` is
+  offline.
+
 # contentid 0.0.19
 
 * Patch parsing for further changes to Zenodo API

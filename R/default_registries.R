@@ -6,7 +6,7 @@
 #' scope of [sources] or [register] to, e.g. either just the
 #' remote registry or just the local registry.  Note that a user
 #' can alter the registry on the fly by passing local paths and/or the
-#' URL (`https://hash-archive.org`) directly.
+#' URL of a remote registry (`https://zenodo.org`) directly.
 #'
 #' @examples
 #' ## Both defaults
@@ -28,8 +28,6 @@ default_registries <- function() {
       "CONTENTID_REGISTRIES",
       paste(
         default_tsv(),                           ## local registry
-#        "https://hash-archive.org",              ## Hash Archives
-        "https://hash-archive.carlboettiger.info",
 #        "https://archive.softwareheritage.org",  
         "https://cn.dataone.org",
         "https://zenodo.org",

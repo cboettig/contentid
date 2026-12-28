@@ -16,3 +16,4 @@
 ^vignettes/technotes$
 issues.md
 ^CRAN-SUBMISSION$
+^DISCLOSURE\.md$

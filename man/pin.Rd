@@ -4,12 +4,7 @@
 \alias{pin}
 \title{Access the latest content at a URL (DEPRECATED)}
 \usage{
-pin(
-  url,
-  verify = TRUE,
-  dir = content_dir(),
-  registries = "https://hash-archive.org"
-)
+pin(url, verify = TRUE, dir = content_dir(), registries = default_registries())
 }
 \arguments{
 \item{url}{a URL to a web resource}
@@ -26,9 +21,8 @@ the \code{registries} argument.}
 This will download the requested object to a local cache and return the local path of the
 object.  first time it is run, and then use a local cache
 unless content has changed. This behavior is similar to \code{pins::pin()},
-but uses cryptographic content hashes. Because content hashes are computed in a fast public
-content registry, this will usually be faster than downloading on a local connection,
-but slower than checking eTags in headers.  Use \link{resolve}
+but uses cryptographic content hashes. The content is downloaded to compute its hash,
+so this is slower than checking eTags in headers.  Use \link{resolve}
 }
 \details{
 at this time, verify mode cannot process FTP resources.
