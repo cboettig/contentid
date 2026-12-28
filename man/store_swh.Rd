@@ -25,7 +25,8 @@ a list parsed from the API response. If the request fails, an empty
 list, with a message.
 }
 \description{
-Add content to the Software Heritage Archival Store
+Requests that Software Heritage archive a public repository. Archiving takes
+place later. Use \code{\link[=history_swh]{history_swh()}} to see completed visits.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

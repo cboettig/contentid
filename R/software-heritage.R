@@ -6,6 +6,13 @@
 
 
 #' List software heritage sources for a content identifier  
+#' 
+#' Software Heritage limits the number of requests from each user, so it is not
+#' one of the [default_registries()]. To include it in functions such as
+#' [resolve()] and [sources()], add `"https://archive.softwareheritage.org"` to
+#' the `registries` argument. Use [swh_ratelimit()] to see how many requests
+#' remain.
+#' 
 #' @inheritParams sources
 #' @param host the domain name for the Software Heritage API
 #' 
@@ -51,9 +58,9 @@ sources_swh <- function(id, host = "https://archive.softwareheritage.org", ...){
 
 ## Parsed JSON from the Software Heritage API, or an empty list with a message
 ## if the service is unavailable or does not return JSON.
-swh_get <- function(url, quiet_404 = FALSE){
+swh_get <- function(url, quiet_404 = FALSE, method = httr::GET){
   tryCatch({
-    response <- httr::GET(url)
+    response <- method(url)
     if(quiet_404 && httr::status_code(response) == 404) return(list())
     httr::stop_for_status(response)
     if(!grepl("json", httr::http_type(response)))
@@ -102,6 +109,9 @@ history_swh <- function(origin_url, host = "https://archive.softwareheritage.org
 
 #' Add content to the Software Heritage Archival Store
 #' 
+#' Requests that Software Heritage archive a public repository. Archiving takes
+#' place later. Use [history_swh()] to see completed visits.
+#' 
 #' @inheritParams history_swh
 #' @param type software repository type, i.e. "git", "svn"
 #' @inherit history_swh return
@@ -117,7 +127,7 @@ store_swh <- function(origin_url,
   
   endpoint <- "/api/1/origin/save/"
   query <- paste0(host, endpoint, type, "/url/", origin_url,  "/")
-  swh_get(query)
+  swh_get(query, method = httr::POST)
 }
 
 

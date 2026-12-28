@@ -14,10 +14,14 @@ sources_swh(id, host = "https://archive.softwareheritage.org", ...)
 \item{...}{additional arguments}
 }
 \description{
-List software heritage sources for a content identifier
+Software Heritage limits the number of requests from each user, so it is not
+one of the \code{\link[=default_registries]{default_registries()}}. To include it in functions such as
+\code{\link[=resolve]{resolve()}} and \code{\link[=sources]{sources()}}, add \code{"https://archive.softwareheritage.org"} to
+the \code{registries} argument. Use \code{\link[=swh_ratelimit]{swh_ratelimit()}} to see how many requests
+remain.
 }
 \examples{
-\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 
  \donttest{
 

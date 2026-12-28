@@ -152,21 +152,21 @@ sources for our requested content:
 
 ``` r
 sources("hash://sha256/9412325831dab22aeebdd674b6eb53ba6b7bdd04bb99a4dbb21ddff646287e37")
-#> # A tibble: 5 × 2
+#> # A tibble: 3 × 2
 #>   source                                                     date               
 #>   <chr>                                                      <dttm>             
-#> 1 /usr/local/lib/R/site-library/contentid/extdata/vostok.ic… 2022-12-01 17:39:31
-#> 2 /tmp/Rtmps8N03b/sha256/94/12/9412325831dab22aeebdd674b6eb… 2022-12-01 17:39:30
-#> 3 https://archive.softwareheritage.org/api/1/content/sha256… 2022-12-01 17:39:31
-#> 4 https://knb.ecoinformatics.org/knb/d1/mn/v2/object/ess-di… 2022-12-01 17:39:31
-#> 5 https://zenodo.org/api/files/5967f986-b599-4492-9a08-94ce… 2022-12-01 17:26:27
+#> 1 /usr/local/lib/R/site-library/contentid/extdata/vostok.ic… 2026-12-28 23:06:47
+#> 2 /tmp/RtmpsPTPOU/sha256/94/12/9412325831dab22aeebdd674b6eb… 2026-12-28 23:06:46
+#> 3 https://knb.ecoinformatics.org/knb/d1/mn/v2/object/ess-di… 2026-12-28 23:06:47
 ```
 
-Note that `sources()` has found more locations than we have registered
-above. This is because in addition to maintaining a local registry of
-sources, `contentid` can look for content in public archives.
-`query_sources()` has checked for this content on the Software Heritage Archive, which does periodic crawls of all public
-content on GitHub which have also picked up a copy of this exact file.
+This includes the locations we have registered and the copy stored by
+`resolve()` above. `sources()` also looks for content in public
+archives, currently DataONE and Zenodo, which can be searched only by
+the type of hash that they record for a file. For example, Zenodo
+records MD5 hashes. The [Software
+Heritage](https://www.softwareheritage.org) archive can also be used,
+but is not checked by default because it limits the number of requests.
 With each URL is a date at which it was last seen - repeated calls to
 `register()` will update this date, or lead to a source being deprecated
 for this content if the content it serves no longer matches the
@@ -214,14 +214,13 @@ given file was really the one used.
 ## Acknowledgements
 
 `contentid` is largely based on the design and implementation of
-`https://hash-archive.org`, and can mimic its API
-locally. `contentid` also
-draws inspiration from [Preston](https://github.com/bio-guoda/preston),
-a biodiversity dataset tracker, and
-[Elton](https://github.com/globalbioticinteractions/elton), a
-command-line tool to update/clone, review and index existing species
+`https://hash-archive.org`, and can mimic its API locally. `contentid`
+also draws inspiration from
+[Preston](https://github.com/bio-guoda/preston), a biodiversity dataset
+tracker, and [Elton](https://github.com/globalbioticinteractions/elton),
+a command-line tool to update/clone, review and index existing species
 interaction datasets.
 
 This work is funded in part by grant [NSF OAC
-1839201](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1839201&HistoricalAwards=false)
+1839201](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1839201&HistoricalAwards=false)
 from the National Science Foundation.

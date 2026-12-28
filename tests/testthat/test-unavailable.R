@@ -38,6 +38,7 @@ test_that("Software Heritage functions return empty results if it is down", {
 test_that("a web page in place of JSON is not an error", {
   skip_if_not_installed("testthat", "3.2.0")
   testthat::local_mocked_bindings(GET = function(...) html_response(),
+                                  POST = function(...) html_response(),
                                   .package = "httr")
   expect_message(x <- store_swh(repo), "not JSON")
   expect_identical(x, list())
