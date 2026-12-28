@@ -1,13 +1,12 @@
 Package: contentid
-Version: 0.0.19
+Version: 0.0.20
 Title: An Interface for Content-Based Identifiers
 Description: An interface for creating, registering, and resolving content-based
              identifiers for data management. Content-based identifiers rely on
              the 'cryptographic' hashes to refer to the files they identify, thus,
              anyone possessing the file can compute the identifier using a 
              well-known standard algorithm, such as 'SHA256'.  By registering
-             a URL at which the content is accessible to a public archive (such as 
-             Hash Archive) or depositing data in a scientific repository such 'Zenodo',
+             a URL at which the content is accessible or depositing data in a scientific repository such 'Zenodo',
              'DataONE' or 'SoftwareHeritage', the content identifier can serve 
              many functions typically associated with A Digital Object Identifier
              ('DOI').  Unlike location-based identifiers like 'DOIs', content-based

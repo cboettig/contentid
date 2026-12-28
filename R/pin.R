@@ -4,9 +4,8 @@
 #'  This will download the requested object to a local cache and return the local path of the 
 #'  object.  first time it is run, and then use a local cache
 #'  unless content has changed. This behavior is similar to `pins::pin()`,
-#'  but uses cryptographic content hashes. Because content hashes are computed in a fast public 
-#'  content registry, this will usually be faster than downloading on a local connection,
-#'  but slower than checking eTags in headers.  Use [resolve]
+#'  but uses cryptographic content hashes. The content is downloaded to compute its hash,
+#'  so this is slower than checking eTags in headers.  Use [resolve]
 #' @seealso resolve
 #' @param url a URL to a web resource
 #' @param verify logical, default TRUE. Should we verify the content identifier (SHA-256 hash)
@@ -24,15 +23,13 @@
 pin <- function(url, 
                 verify = TRUE, 
                 dir = content_dir(), 
-                registries = "https://hash-archive.org") {
+                registries = default_registries()) {
   
   if(!verify){
     return(unverified_resolver(url, dir))
   }
   
-  # Have hash-archive.org compute the identifier. Its high bandwidth
-  # and fast processors will probably do so faster than local computation
-  
+  # Compute the identifier of the content currently at the URL
   id <- register(url, registries = registries)
   if(is.na(id)){
     warning(paste("Unable to register", url), call.=FALSE)

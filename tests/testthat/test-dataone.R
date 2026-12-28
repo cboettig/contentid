@@ -9,6 +9,9 @@ test_that("we can return sources from DataONE", {
   
   skip_on_os("windows") # WTF
   
+  skip_if_down(paste0("https://cn.dataone.org/cn/v2/query/solr/?q=checksum:",
+                      "2ac33190eab5a5c739bad29754532d76&fl=identifier&wt=json"))
+
   # id <- "hash://md5/e27c99a7f701dab97b7d09c467acf468"
   id <- "hash://md5/2ac33190eab5a5c739bad29754532d76"
   df <- sources_dataone(id)

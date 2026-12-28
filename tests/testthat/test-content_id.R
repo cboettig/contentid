@@ -32,7 +32,8 @@ test_that("content_id streams url connections", {
   skip_on_cran()
   skip_if_offline()
 
-  url <- "https://zenodo.org/api/files/5967f986-b599-4492-9a08-94ce32323dc2/vostok.icecore.co2"  
+  url <- "https://zenodo.org/api/files/5967f986-b599-4492-9a08-94ce32323dc2/vostok.icecore.co2"
+  skip_if_down(url)
   id <- content_id(url)
   expect_identical(
     id,

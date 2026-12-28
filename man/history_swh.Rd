@@ -13,6 +13,10 @@ history_swh(origin_url, host = "https://archive.softwareheritage.org", ...)
 
 \item{...}{additional arguments}
 }
+\value{
+a list parsed from the API response. If the request fails, an empty
+list, with a message.
+}
 \description{
 Note that unlike the generic \link{history} method, SWH history is repo-specific
 rather than content-specific. An archive event adds all content from the repo
@@ -20,7 +24,7 @@ to the Software Heritage archival snapshot at once.  Any individual file can sti
 be referenced by its content identifier.
 }
 \examples{
-\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 \donttest{
 history_swh("https://github.com/CSSEGISandData/COVID-19")
 }

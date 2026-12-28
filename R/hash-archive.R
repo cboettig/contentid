@@ -62,7 +62,7 @@ hash_archive_api <- function(query, endpoint, host = "https://hash-archive.org")
     result <- httr::content(response, "parsed", "application/json")
     },
     error = function(e){
-      message(e)
+      message(conditionMessage(e))
       list()
     },
     finally = list()

@@ -59,7 +59,6 @@ match_algo <- function(given, id, type="sha256"){
 
 
 
-curl_err <- function(e) as.integer(gsub(".*(\\d{3}).*", "\\1", e$message))
 # use '...' to swallow args for other methods
 register_id <- function(source, 
                         algos = default_algos(),
@@ -71,11 +70,10 @@ register_id <- function(source,
   ## register will still refuse to fail, but record NAs when content_id throws and error
   id <- tryCatch(content_id(source, algos = algos, as.data.frame = TRUE),
                  error = function(e){
-                   df <- registry_entry(NA_character_, source, status =  curl_err(e))
-                   register_fn(df, registry)
-                   df$id
-                 },
-                 finally = registry_entry(status = NA_integer_)
+                   warning(paste0("could not read ", source, ": ",
+                                  conditionMessage(e)), call. = FALSE)
+                   data.frame(sha256 = NA_character_)
+                 }
   )
   
   df <- registry_entry(id$sha256, source,  Sys.time(), 

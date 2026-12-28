@@ -11,11 +11,14 @@ retrieve_swh(id, host = "https://archive.softwareheritage.org")
 
 \item{host}{the domain name for the Software Heritage API}
 }
+\value{
+the URL of the content, or \code{NA} if it is not found.
+}
 \description{
 retrieve content from Software Heritage given a content identifier
 }
 \examples{
-\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 \donttest{
 
 id <- paste0("hash://sha256/9412325831dab22aeebdd",

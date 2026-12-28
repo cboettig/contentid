@@ -19,6 +19,9 @@ test_that("we can use software heritage API fns", {
   skip_if_offline()
   skip_on_cran()
   
+  skip_if_down(paste0("https://archive.softwareheritage.org/api/1/origin/",
+                      "https://github.com/CSSEGISandData/COVID-19/get/"))
+
   x <- store_swh(  "https://github.com/CSSEGISandData/COVID-19")
   expect_is(x, "list")
   

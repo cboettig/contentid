@@ -13,11 +13,12 @@ sources_dataone <- function(id, host = "https://cn.dataone.org"){
   
   sources <- tryCatch({
     resp <- httr::GET(query)
+    httr::stop_for_status(resp)
     out <- httr::content(resp)
     sources <- lapply(out$response$docs, `[[`,"dataUrl")
   },
     error = function(e){ 
-      message(e)
+      message(conditionMessage(e))
       list()
     },
     finally = list()
