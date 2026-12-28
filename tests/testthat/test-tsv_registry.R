@@ -85,6 +85,7 @@ test_that("url with history_tsv()", {
   skip_if_offline()
   
   url <- "https://zenodo.org/api/files/5967f986-b599-4492-9a08-94ce32323dc2/vostok.icecore.co2"
+  skip_if_down(url)
   id <- register_tsv(url)
   
   df <- history_tsv(url)

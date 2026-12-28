@@ -17,6 +17,7 @@ test_that("we can retrieve remote registered content by hash", {
   skip_on_cran()
 
   url <- "https://zenodo.org/api/files/5967f986-b599-4492-9a08-94ce32323dc2/vostok.icecore.co2"
+  skip_if_down(url)
   x <- register(url)
   Sys.sleep(1) # avoid overloading KNB API....
   path <- resolve(x)

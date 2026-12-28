@@ -29,6 +29,7 @@ test_that("We can store remote files", {
   skip_on_cran()
 
   url <- "https://zenodo.org/api/files/5967f986-b599-4492-9a08-94ce32323dc2/vostok.icecore.co2"
+  skip_if_down(url)
   x <- store(url)
 
   # Confirm this hash is in the registry

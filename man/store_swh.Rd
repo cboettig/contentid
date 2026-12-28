@@ -20,11 +20,15 @@ store_swh(
 
 \item{...}{additional arguments}
 }
+\value{
+a list parsed from the API response. If the request fails, an empty
+list, with a message.
+}
 \description{
 Add content to the Software Heritage Archival Store
 }
 \examples{
-\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 \donttest{
 store_swh("https://github.com/CSSEGISandData/COVID-19")
 }

@@ -37,25 +37,34 @@ sources_swh <- function(id, host = "https://archive.softwareheritage.org", ...){
   hash <- strip_prefix(id)
   query <- paste0(host, endpoint, hash)
   
-  response <- tryCatch({
-    response <- httr::GET(query)
-    },
-    error = function(e){
-      message(e)
-      list()
-    },
-    finally = list()
-  )
-  if(length(response) == 0 || httr::status_code(response) != 200)
+  result <- swh_get(query, quiet_404 = TRUE)
+  if(length(result) == 0)
    return( null_query() )
   
-  result <- httr::content(response, "parsed", "application/json")
   registry_entry(id, 
                  source = result$data_url,
                  date = Sys.time()
                  )
   
   
+}
+
+## Parsed JSON from the Software Heritage API, or an empty list with a message
+## if the service is unavailable or does not return JSON.
+swh_get <- function(url, quiet_404 = FALSE){
+  tryCatch({
+    response <- httr::GET(url)
+    if(quiet_404 && httr::status_code(response) == 404) return(list())
+    httr::stop_for_status(response)
+    if(!grepl("json", httr::http_type(response)))
+      stop("the response is not JSON", call. = FALSE)
+    httr::content(response, "parsed", "application/json")
+    },
+    error = function(e){
+      message("Software Heritage request failed: ", conditionMessage(e))
+      list()
+    }
+  )
 }
 
 #' return the history of archive events of a given software repository
@@ -68,6 +77,8 @@ sources_swh <- function(id, host = "https://archive.softwareheritage.org", ...){
 #' 
 #' @param origin_url The url address to a GitHub, GitLab, or other recognized repository origin
 #' @inheritParams sources_swh
+#' @return a list parsed from the API response. If the request fails, an empty
+#' list, with a message.
 #  @importFrom jsonlite fromJSON
 #' @export
 #' 
@@ -79,17 +90,10 @@ sources_swh <- function(id, host = "https://archive.softwareheritage.org", ...){
 history_swh <- function(origin_url, host = "https://archive.softwareheritage.org", ...){
   endpoint <- "/api/1/origin/"
   query <- paste0(host, endpoint, origin_url, "/get/")
-  response <- httr::GET(query)
-  stop_for_status(response)
-  result <- httr::content(response, "parsed", "application/json")
+  result <- swh_get(query)
+  if(length(result) == 0) return(list())
   
-  resp <- httr::GET(result$origin_visits_url)
-  #res <- httr::content(resp, "text", encoding = "UTF-8")
-  #jsonlite::fromJSON(res)
-  httr::content(resp, "parsed", "application/json")
-  
-  
-  
+  swh_get(result$origin_visits_url)
 }
 
 # https://archive.softwareheritage.org/api/1/origin/save/doc/
@@ -100,6 +104,7 @@ history_swh <- function(origin_url, host = "https://archive.softwareheritage.org
 #' 
 #' @inheritParams history_swh
 #' @param type software repository type, i.e. "git", "svn"
+#' @inherit history_swh return
 #' @export
 #' @examplesIf interactive()
 #' \donttest{
@@ -112,11 +117,7 @@ store_swh <- function(origin_url,
   
   endpoint <- "/api/1/origin/save/"
   query <- paste0(host, endpoint, type, "/url/", origin_url,  "/")
-  response <- httr::GET(query)
-
-  result <- httr::content(response, "parsed", "application/json")
-  result
-  
+  swh_get(query)
 }
 
 
@@ -124,6 +125,7 @@ store_swh <- function(origin_url,
 #' 
 #' @inheritParams sources_swh
 #' @seealso [retrieve], [sources_swh]
+#' @return the URL of the content, or `NA` if it is not found.
 #' @export
 #' 
 #' 
@@ -138,6 +140,7 @@ store_swh <- function(origin_url,
 #' 
 retrieve_swh <- function(id, host = "https://archive.softwareheritage.org"){
   df <- sources_swh(id, host)
+  if(nrow(df) == 0) return(NA_character_)
   df$source[[1]]
 }
 

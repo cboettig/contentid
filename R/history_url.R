@@ -78,7 +78,7 @@ generic_history <- function(url, registries, type){
   out <- lapply(registries, 
                 function(host){
                   tryCatch(known_history(type)(url, host),
-                           error = function(e) warning(e),
+                           error = function(e) warning(conditionMessage(e), call. = FALSE),
                            finally = NULL)
                 })
   do.call(rbind,out)

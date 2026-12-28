@@ -95,7 +95,7 @@ generic_source <- function(id, registries, type){
   out <- lapply(registries, 
                 function(host){
                   tryCatch(known_sources(type)(id, host),
-                           error = function(e) warning(e),
+                           error = function(e) warning(conditionMessage(e), call. = FALSE),
                            finally = NULL)
                 })
   do.call(rbind,out)

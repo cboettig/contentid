@@ -10,6 +10,7 @@ test_that("We can access a URL with an unverified pin", {
 
   skip_if_offline()
   skip_on_cran()
+  skip_if_down(url)
   
   path <- pin(url, verify = FALSE, registries = local)
   
@@ -28,6 +29,7 @@ test_that("We can access a URL with pin", {
   skip_on_os("windows")  
   skip_if_offline()
   skip_on_cran()
+  skip_if_down(url)
   
   path <- pin(url, registries = local)
    

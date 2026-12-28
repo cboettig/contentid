@@ -21,7 +21,7 @@ sources_zenodo <- function(id, host = "https://zenodo.org"){
     sources <- httr::content(resp)
     },
     error = function(e){
-      warning(e)
+      warning(conditionMessage(e), call. = FALSE)
       list()
     },
     finally = list()

@@ -7,6 +7,12 @@
   can still be given by URL.
 * `pin()` uses `default_registries()`, since `https://hash-archive.org` is
   offline.
+* `store_swh()` and `history_swh()` return an empty list with a message, and
+  `retrieve_swh()` returns `NA`, if Software Heritage is unavailable.
+* `register()` records `NA` with a warning if a URL cannot be read. Previously
+  it could fail with an error.
+* An error from one registry is reported as a message or warning only. It no
+  longer reaches the error handlers of the calling code.
 
 # contentid 0.0.19
 
