@@ -49,3 +49,12 @@ test_that("we can correctly recognize types without false ids", {
 
 
 
+test_that("ni identifiers can use base64url or percent encoding", {
+  hex <- as_hashuri("sha256-N6yv/VPrTmQ4Mf6bFfay2XJxqYnr+d2i7QvAMGUsgQA=")
+  expect_equal(nchar(hex), nchar("hash://sha256/") + 64)
+  ids <- c("ni:///sha256;N6yv_VPrTmQ4Mf6bFfay2XJxqYnr-d2i7QvAMGUsgQA",
+           "ni:///sha-256;N6yv_VPrTmQ4Mf6bFfay2XJxqYnr-d2i7QvAMGUsgQA",
+           "ni:///sha256;N6yv%2fVPrTmQ4Mf6bFfay2XJxqYnr%2bd2i7QvAMGUsgQA",
+           "ni:///sha256;N6yv/VPrTmQ4Mf6bFfay2XJxqYnr+d2i7QvAMGUsgQA=")
+  expect_equal(as_hashuri(ids), rep(hex, 4))
+})

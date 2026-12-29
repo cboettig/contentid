@@ -11,7 +11,7 @@ swh_ratelimit(verbose = TRUE)
 Software Heritage has a rate limit that can interfere with common queries
 (resolve sources, register) when large numbers of queries are made.
 contentid functions will not automatically check against wait limits,
-but may fall back to other registeries when available.}
+but may fall back to other registries when available.}
 }
 \value{
 remaining, total, and time until next reset are invisibly

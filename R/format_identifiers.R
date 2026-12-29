@@ -59,7 +59,7 @@ hashuri_regex <- paste0("^hash://", algo_regex, "/", hex_regex)
 magnet_regex <- paste0("^magnet:\\?xt=urn:", algo_regex, ":", hex_regex)
 sri_regex <- paste0(algo_regex, "-", base64_regex)
 ssb_regex <- paste0("\\&", base64_regex, "\\.", algo_regex)
-ni_regex <- paste0("^ni:///", algo_regex,  ";", base64_regex)
+ni_regex <- "^ni:///(sha-?[0-9]{1,3}|md5);[A-Za-z0-9+/_%-]+"
 
 
 id_format <- function(x){
@@ -113,8 +113,9 @@ from_ssb <- function(x){
 
 ## NAMED INFO: https://datatracker.ietf.org/doc/html/rfc6920
 
-## note that named info doesn't have the trailing '='
-## argh this should be base64url encoded (that's URL-encoded!), and without trailing `=`, by spec
+## The hash is base64url-encoded: "-" and "_" in place of "+" and "/", without
+## the trailing "=". Standard base64 and percent-encoded characters are also
+## accepted, as is the "sha256" spelling of "sha-256".
 #   ni <- "ni:///sha256;lBIyWDHasiruvdZ0tutTumt73QS7maTbsh3f9kYofjc"
 fix_padding <- function (text) 
 {
@@ -127,11 +128,10 @@ fix_padding <- function (text)
   text
 }
 from_ni <- function(x){
-
-  
-  hash <-  gsub(paste0("^ni:///([a-zA-Z0-9]+);", base64_regex), "\\2", x)
-  algo <- gsub(paste0("^ni:///", algo_regex,  ";", hash), "\\1", x)
-  hash <- fix_padding(hash)
+  algo <- sub("-", "", sub("^ni:///([^;]+);.*$", "\\1", x))
+  hash <- sub("[?].*$", "", sub("^ni:///[^;]+;", "", x))
+  hash <- chartr("-_", "+/", utils::URLdecode(hash))
+  hash <- fix_padding(sub("=+$", "", hash))
   hex <- paste0(openssl::base64_decode(hash), collapse = "")
   
   paste0("hash://", algo, "/", hex)

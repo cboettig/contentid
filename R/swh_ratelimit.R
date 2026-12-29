@@ -8,7 +8,7 @@
 #' Software Heritage has a rate limit that can interfere with common queries
 #' (resolve sources, register) when large numbers of queries are made.
 #' contentid functions will not automatically check against wait limits,
-#' but may fall back to other registeries when available. 
+#' but may fall back to other registries when available. 
 #' @export
 swh_ratelimit <- function(verbose=TRUE) {
   head <- httr::HEAD("https://archive.softwareheritage.org/api/1/")

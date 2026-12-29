@@ -120,19 +120,16 @@ We can get a better sense of this process by querying for all available sources 
 
 
 ```r
-query_sources("hash://sha256/9412325831dab22aeebdd674b6eb53ba6b7bdd04bb99a4dbb21ddff646287e37")
-#>                                                                                                                            source                date
-#> 1                                                      /home/rstudio/Documents/cboettig/contentid/inst/extdata/vostok.icecore.co2 2020-09-03 17:21:57
-#> 2                                     /tmp/RtmpwjqAWu/data/94/12/9412325831dab22aeebdd674b6eb53ba6b7bdd04bb99a4dbb21ddff646287e37 2020-09-03 16:57:24
-#> 3 https://archive.softwareheritage.org/api/1/content/sha256:9412325831dab22aeebdd674b6eb53ba6b7bdd04bb99a4dbb21ddff646287e37/raw/ 2020-09-03 17:21:58
-#> 4                                  https://knb.ecoinformatics.org/knb/d1/mn/v2/object/ess-dive-457358fdc81d3a5-20180726T203952542 2020-09-03 17:21:51
-#> 5                               https://knb.ecoinformatics.org/knb/d1/mn/v2/object/ess-dive-f8d52384ece0ba9-20180716T154049822990 2020-08-10 00:09:02
-#> 6                                          https://github.com/espm-157/climate-template/releases/download/data/vostok.icecore.co2 2020-08-04 18:25:50
-#> 7                                             https://cn.dataone.org/cn/v2/resolve/ess-dive-0462dff585f94f8-20180716T160600643874 2020-08-01 00:01:40
-#> 8                                                                https://cdiac.ess-dive.lbl.gov/ftp/trends/co2/vostok.icecore.co2 2020-07-31 21:05:59
+sources("hash://sha256/9412325831dab22aeebdd674b6eb53ba6b7bdd04bb99a4dbb21ddff646287e37")
+#> # A tibble: 3 × 2
+#>   source                                                     date               
+#>   <chr>                                                      <dttm>             
+#> 1 /usr/local/lib/R/site-library/contentid/extdata/vostok.ic… 2026-12-28 23:06:47
+#> 2 /tmp/RtmpsPTPOU/sha256/94/12/9412325831dab22aeebdd674b6eb… 2026-12-28 23:06:46
+#> 3 https://knb.ecoinformatics.org/knb/d1/mn/v2/object/ess-di… 2026-12-28 23:06:47
 ```
 
-Note that `query_sources()` has found more locations than we have registered above.  This is because in addition to maintaining a local registry of sources, `contentid` can look for content in public archives.  `query_sources()` has checked for this content on the Software Heritage Archive, which does periodic crawls of all public content on GitHub which have also picked up a copy of this exact file. With each URL is a date at which it was last seen - repeated calls to `register()` will update this date, or lead to a source being deprecated for this content if the content it serves no longer matches the requested hash. We can view the history of all registrations of a given source using `query_history()`.  
+This includes the locations we have registered and the copy stored by `resolve()` above. `sources()` also looks for content in public archives, currently DataONE and Zenodo, which can be searched only by the type of hash that they record for a file. For example, Zenodo records MD5 hashes. The [Software Heritage](https://www.softwareheritage.org) archive can also be used, but is not checked by default because it limits the number of requests. With each URL is a date at which it was last seen - repeated calls to `register()` will update this date, or lead to a source being deprecated for this content if the content it serves no longer matches the requested hash. We can view the history of all registrations of a given source using `history_url()`.  
 
 This approach can also be used with local or unpublished data.  `register()`ing a local file only creates an entry in `contentid`'s local registry, so this does not provide a backup copy of the data or a mechanism to distribute it to collaborators.  But it does provide a check that the data has not accidentally changed on our disk. If we move the data or eventually publish the data, we have only to register these new locations and we never need to update a script that accesses the data using calls to `resolve()` like `read.table(resolve("hash://sha256/xxx..."))` rather than using local file names.  
 
@@ -154,6 +151,6 @@ Any future calls to `resolve()` with this hash on this machine will then always 
 
 `contentid` is largely based on the design and implementation of `https://hash-archive.org`, and can mimic its API locally.  `contentid` also draws inspiration from [Preston](https://github.com/bio-guoda/preston), a biodiversity dataset tracker, and [Elton](https://github.com/globalbioticinteractions/elton), a command-line tool to update/clone, review and index existing species interaction datasets.
 
-This work is funded in part by grant [NSF OAC 1839201](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1839201&HistoricalAwards=false) from the National Science Foundation.
+This work is funded in part by grant [NSF OAC 1839201](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1839201&HistoricalAwards=false) from the National Science Foundation.
 
 

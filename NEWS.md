@@ -9,6 +9,10 @@
   offline.
 * `store_swh()` and `history_swh()` return an empty list with a message, and
   `retrieve_swh()` returns `NA`, if Software Heritage is unavailable.
+* `store_swh()` now requests that Software Heritage archive the repository.
+  Previously it only checked the status of earlier requests.
+* `ni://` identifiers can use URL-safe or percent-encoded characters (#42).
+* The documentation describes the Software Heritage rate limits (#92).
 * `register()` records `NA` with a warning if a URL cannot be read. Previously
   it could fail with an error.
 * An error from one registry is reported as a message or warning only. It no

@@ -6,6 +6,7 @@ BioTIME
 BitBucket
 CDIAC
 CLOCKSS
+CMD
 Carabid
 DCAT
 DOI
@@ -51,6 +52,7 @@ Zenodo
 al
 algos
 altrep
+bugfix
 carlboettiger
 chr
 cryptographic
@@ -71,8 +73,12 @@ grey
 hardwires
 https
 ing
+lmdb
+matcher
 mutiple
+ni
 nquads
+openssl
 pre
 preston
 rappdirs
