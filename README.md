@@ -155,9 +155,9 @@ sources("hash://sha256/9412325831dab22aeebdd674b6eb53ba6b7bdd04bb99a4dbb21ddff64
 #> # A tibble: 3 × 2
 #>   source                                                     date               
 #>   <chr>                                                      <dttm>             
-#> 1 /usr/local/lib/R/site-library/contentid/extdata/vostok.ic… 2026-12-28 23:06:47
-#> 2 /tmp/RtmpsPTPOU/sha256/94/12/9412325831dab22aeebdd674b6eb… 2026-12-28 23:06:46
-#> 3 https://knb.ecoinformatics.org/knb/d1/mn/v2/object/ess-di… 2026-12-28 23:06:47
+#> 1 /usr/local/lib/R/site-library/contentid/extdata/vostok.ic… 2026-12-29 05:53:47
+#> 2 /tmp/Rtmp5H747l/sha256/94/12/9412325831dab22aeebdd674b6eb… 2026-12-29 05:53:46
+#> 3 https://knb.ecoinformatics.org/knb/d1/mn/v2/object/ess-di… 2026-12-29 05:53:47
 ```
 
 This includes the locations we have registered and the copy stored by
@@ -200,6 +200,13 @@ convenient way to cache downloads for future use. Because the local
 store is based on the content identifier, repeatedly storing the same
 content will have no effect, and we cannot easily overwrite or
 accidentally delete this content.
+
+The local store and the local registry are kept in the directory given
+by `content_dir()`. By default this is the standard location for user
+data in R, `tools::R_user_dir("contentid")`, which is
+`~/.local/share/R/contentid` on Linux. To use a different directory,
+such as a shared disk or one with more space, set the environment
+variable `CONTENTID_HOME`, for example in `.Renviron`.
 
 `register()` and `resolve()` provide a low-friction mechanism to create
 a permanent identifier for external files and then resolve that
